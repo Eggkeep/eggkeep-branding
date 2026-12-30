@@ -36,7 +36,7 @@ New artwork (spot illustrations, diagrams with characters, stickers, empty state
 
 - Proportions come from [eggkeep-mark.svg](logo/svg/eggkeep-mark.svg): head and body one continuous shape, belly an egg shape, feet two orange ovals, the egg standing on them.
 - New poses keep the head, eyes, beak and belly unchanged; only wings and feet move.
-- Props are allowed and drawn in the same style: a key, a fingerprint, a shield, a laptop. Use them to explain, not to promise: no padlock-plus-checkmark "secure" badges (see the rule against unfalsifiable superlatives in [linux-hello's AGENTS.md](https://github.com/Eggkeep/linux-hello/blob/main/AGENTS.md#documentation-docs)).
+- Props are allowed and drawn in the same style: a key, a fingerprint, a shield, a laptop. Use them to explain, not to promise: no padlock-plus-checkmark "secure" badges (see the rule against unfalsifiable superlatives in [eggkeep's AGENTS.md](https://github.com/Eggkeep/eggkeep/blob/main/AGENTS.md#documentation-docs)).
 - The penguin has no official name yet. Do not call it Tux.
 
 ## Icons

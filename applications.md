@@ -18,7 +18,7 @@ date: 2026-12-30
 | :-- | :-- | :-- |
 | Organisation avatar | [eggkeep-tile.png](logo/png/eggkeep-tile.png) | Upload limit 1 MB; GitHub crops to a rounded square |
 | Repository social preview | [eggkeep-social-preview.png](logo/png/eggkeep-social-preview.png) | Repository settings, General, Social preview |
-| README header | [eggkeep-logo.svg](logo/svg/eggkeep-logo.svg) at `width="240"`, centred | Used by [linux-hello's README](https://github.com/Eggkeep/linux-hello/blob/main/README.md) |
+| README header | [eggkeep-logo.svg](logo/svg/eggkeep-logo.svg) at `width="240"`, centred | Used by [eggkeep's README](https://github.com/Eggkeep/eggkeep/blob/main/README.md) |
 
 The README header uses the blue master because it reads the same in GitHub's light and dark modes. A transparent variant would lose either its navy body (dark mode) or its white text (light mode).
 
@@ -45,7 +45,7 @@ Eggkeep's own UI (prompts, greeter and lock-screen integration, enrolment, setti
 
 ## Diagrams
 
-- **In the linux-hello docs vault** (Mermaid and Structurizr): keep the default themes. GitHub and Obsidian switch them for dark mode; a forced brand theme would put navy text on a dark page.
+- **In the eggkeep docs vault** (Mermaid and Structurizr): keep the default themes. GitHub and Obsidian switch them for dark mode; a forced brand theme would put navy text on a dark page.
 - **Exported for slides or print**, use the brand theme:
 
 ```text

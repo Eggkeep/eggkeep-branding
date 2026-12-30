@@ -1,6 +1,6 @@
 # Contributing
 
-This repository follows the conventions of [linux-hello](https://github.com/Eggkeep/linux-hello/blob/main/CONTRIBUTING.md).
+This repository follows the conventions of [eggkeep](https://github.com/Eggkeep/eggkeep/blob/main/CONTRIBUTING.md).
 
 ## Developer Certificate of Origin
 
@@ -17,7 +17,7 @@ Every commit must be signed off (`git commit -s`), certifying the [DCO](https://
   ```
 
 - Keep `logo/tokens/colors.json` and `logo/tokens/tokens.css` in step; a colour change also updates the palette and the contrast figures in [BRAND_GUIDE.md](BRAND_GUIDE.md).
-- Licence, naming and use-policy changes are one-way doors: they need an ADR in linux-hello first.
+- Licence, naming and use-policy changes are one-way doors: they need an ADR in eggkeep first.
 
 ## AI-assisted contributions
 
