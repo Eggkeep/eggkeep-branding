@@ -1,6 +1,6 @@
 # Contributing
 
-This repository follows the conventions of [linux-hello](https://github.com/LinuxHello/linux-hello/blob/main/CONTRIBUTING.md).
+This repository follows the conventions of [linux-hello](https://github.com/Eggkeep/linux-hello/blob/main/CONTRIBUTING.md).
 
 ## Developer Certificate of Origin
 
@@ -9,14 +9,14 @@ Every commit must be signed off (`git commit -s`), certifying the [DCO](https://
 ## Changing the brand
 
 - Branch from `main` and open a pull request; it is squash merged. Never push to `main`.
-- The master logo, `logo/linuxhello-logo.svg`, is the only hand-supplied logo file. Do not edit the other files in `logo/`: change `scripts/brand-assets.py` or the master and regenerate.
+- The master logo, `logo/svg/eggkeep-logo.svg`, is the only hand-supplied logo file. Do not edit the other files in `logo/svg/` and `logo/png/`: change `scripts/brand-assets.py` or the master and regenerate.
 
   ```sh
   scripts/brand-assets.py           # regenerate SVG variants and PNG exports (needs rsvg-convert: apt install librsvg2-bin)
   scripts/brand-assets.py --check   # exit 1 if a committed SVG variant is stale; run before every pull request
   ```
 
-- Keep `tokens/tokens.json` and `tokens/tokens.css` in step; a colour change also updates [colour.md](colour.md), its swatches and its contrast figures.
+- Keep `logo/tokens/colors.json` and `logo/tokens/tokens.css` in step; a colour change also updates the palette and the contrast figures in [BRAND_GUIDE.md](BRAND_GUIDE.md).
 - Licence, naming and use-policy changes are one-way doors: they need an ADR in linux-hello first.
 
 ## AI-assisted contributions

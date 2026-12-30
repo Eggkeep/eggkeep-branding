@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""Generate the Linux Hello logo variants from the master SVG.
+"""Generate the Eggkeep logo variants from the master SVG.
 
-The master (logo/linuxhello-logo.svg) is a colour-layer trace of
-the original raster logo: one background rect and six stacked paths, each path
-the union of its own colour and every colour drawn above it (order: navy,
-shadow, mist, white, orange, ember). Every variant here is
-the same paths, cropped, clipped or recoloured. Nothing is redrawn, so all
-variants stay geometrically identical to the master.
+The master (logo/svg/eggkeep-logo.svg) holds three groups of flat shapes on a blue square: the
+penguin (six colour layers), the egg (two shapes) and the wordmark (one outline). Every variant is
+the same shapes, cropped, moved or with the wordmark in another colour. Nothing is redrawn.
+
+No file uses clip-path or a mask: Qt, which draws the icons on a KDE desktop, ignores them.
 
 Usage:
-  scripts/brand-assets.py            # write SVG variants and PNG exports
+  scripts/brand-assets.py            # write SVG variants, PNG exports, icons and favicon.ico
   scripts/brand-assets.py --no-png   # SVG variants only
-  scripts/brand-assets.py --check    # exit 1 if any committed SVG variant is stale
+  scripts/brand-assets.py --check    # exit 1 if a committed SVG variant is stale or uses clip-path
 
 PNG export needs rsvg-convert (Debian/Ubuntu package librsvg2-bin).
 Standard library only.
@@ -21,187 +20,117 @@ from __future__ import annotations
 import argparse
 import re
 import shutil
+import struct
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LOGO_DIR = ROOT / "logo"
-MASTER = LOGO_DIR / "linuxhello-logo.svg"
-PNG_DIR = LOGO_DIR / "png"
-
-# Geometry measured on the master trace (2048 x 2048 user units).
-MARK = (686, 512, 1361, 1233)     # penguin bounding box: x0, y0, x1, y1
-WORD = (374, 1340, 1673, 1534)    # wordmark bounding box
-CAP = (1349, 1533)                # cap height of "H": top, baseline
-SPLIT_Y = 1270                    # horizontal line between penguin and wordmark
-PAD = 4                           # anti-alias margin on tight artboards
+SVG_DIR = ROOT / "logo" / "svg"
+PNG_DIR = ROOT / "logo" / "png"
+MASTER = SVG_DIR / "eggkeep-logo.svg"
 
 BLUE = "#248de0"
 NAVY = "#1f2e45"
 WHITE = "#ffffff"
+SHAPE = re.compile(r'<path fill="[^"]+"[^>]*? d="[^"]+"\s*/>', re.S)
+FIELD = f'<rect x="-8192" y="-8192" width="24576" height="24576" fill="{BLUE}"/>'
 
-PATH_RE = re.compile(r'<path fill="(#[0-9a-fA-F]{6})" transform="([^"]+)" d="([^"]+)"\s*/>', re.S)
-
-
-def load_layers(master: Path) -> list[tuple[str, str, str]]:
-    layers = PATH_RE.findall(master.read_text(encoding="utf-8"))
-    if len(layers) != 6 or sum(f.lower() == WHITE for f, _, _ in layers) != 1:
-        sys.exit(f"error: expected 6 colour layers, one of them white, in {master}")
-    return layers
-
-
-def paths(layers, fill: str | None = None, only_white: bool = False) -> str:
-    # In the wordmark region every layer that contains white has the same
-    # shape, so the white layer alone is the wordmark.
-    chosen = [layer for layer in layers if layer[0].lower() == WHITE] if only_white else layers
-    return "\n".join(
-        f'    <path fill="{fill or f}" transform="{t}" d="{d}"/>' for f, t, d in chosen
-    )
+# Places on the master (2048 x 2048 units): x, y, width, height of each variant's artboard.
+MARK = "682 508 683 732"
+MARK_NO_EGG = "682 508 683 729"
+TILE = "523 372 1001 1001"
+STACKED = "485 504 1072 1098"
+WORDMARK = "493.3 1329 1054.4 269"
+HORIZONTAL = "-8 -8 2439.4 756"
+SOCIAL = "-581.6 -526.6 3586.6 1793.3"
 
 
-def svg(title: str, vb: tuple[float, float, float, float], body: str, size: tuple[int, int] | None = None) -> str:
-    x, y, w, h = vb
-    dims = f' width="{size[0]}" height="{size[1]}"' if size else ""
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x:g} {y:g} {w:g} {h:g}"{dims} role="img">\n'
-        f"  <title>{title}</title>\n{body}\n</svg>\n"
-    )
+def group(name: str, shapes: list[str]) -> str:
+    return f'<g id="{name}">\n' + "\n".join(shapes) + "\n</g>"
 
 
-CLIPS = (
-    "  <defs>\n"
-    f'    <clipPath id="lh-mark"><rect x="0" y="0" width="2048" height="{SPLIT_Y}"/></clipPath>\n'
-    f'    <clipPath id="lh-word"><rect x="0" y="{SPLIT_Y}" width="2048" height="{2048 - SPLIT_Y}"/></clipPath>\n'
-    "  </defs>\n"
-)
+def svg(viewbox: str, *parts: str, size: str = "") -> str:
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewbox}"{size} role="img">\n'
+            "<title>Eggkeep</title>\n" + "\n".join(parts) + "\n</svg>\n")
 
 
-def mark_group(layers) -> str:
-    return f'  <g clip-path="url(#lh-mark)">\n{paths(layers)}\n  </g>'
+def build() -> dict[str, str]:
+    shapes = SHAPE.findall(MASTER.read_text(encoding="utf-8"))
+    if len(shapes) != 9 or f'fill="{WHITE}"' not in shapes[8]:
+        sys.exit(f"error: expected 6 penguin layers, 2 egg shapes and a white wordmark in {MASTER}")
+    penguin = group("ek-penguin", shapes[:6])
+    mark = penguin + "\n" + group("ek-egg", shapes[6:8])
 
+    def word(fill: str) -> str:
+        return group("ek-wordmark", [shapes[8].replace(f'fill="{WHITE}"', f'fill="{fill}"', 1)])
 
-def word_group(layers, fill: str) -> str:
-    return f'  <g clip-path="url(#lh-word)">\n{paths(layers, fill=fill, only_white=True)}\n  </g>'
+    def beside(fill: str) -> str:
+        return (f'<g transform="translate(-686 -508)">\n{mark}\n</g>\n'
+                f'<g transform="translate(790 368) scale(1.55) translate(-501.32 -1440)">\n{word(fill)}\n</g>')
 
-
-def tight(box) -> tuple[float, float, float, float]:
-    x0, y0, x1, y1 = box
-    return (x0 - PAD, y0 - PAD, x1 - x0 + 2 * PAD, y1 - y0 + 2 * PAD)
-
-
-def horizontal(layers, word_fill: str) -> tuple[tuple[float, float, float, float], str]:
-    """Mark left, wordmark right; wordmark cap height = 40 % of mark height."""
-    mw, mh = MARK[2] - MARK[0], MARK[3] - MARK[1]
-    cap = CAP[1] - CAP[0]
-    s = round(0.40 * mh / cap, 4)
-    gap = round(0.18 * mh)
-    ww = (WORD[2] - WORD[0]) * s
-    cx = (CAP[0] + CAP[1]) / 2
-    body = (
-        CLIPS
-        + f'  <g transform="translate({-MARK[0]} {-MARK[1]})">\n{mark_group(layers)}\n  </g>\n'
-        + f'  <g transform="translate({mw + gap} {mh / 2:g}) scale({s}) translate({-WORD[0]} {-cx:g})">\n'
-        + word_group(layers, word_fill)
-        + "\n  </g>"
-    )
-    width = mw + gap + ww
-    return (-PAD, -PAD, round(width + 2 * PAD, 1), mh + 2 * PAD), body
-
-
-def build(layers) -> dict[str, str]:
-    out: dict[str, str] = {}
-    bg = f'  <rect x="-4096" y="-4096" width="12288" height="12288" fill="{BLUE}"/>\n'
-
-    # Square tile: penguin on blue, penguin height = 72 % of the side.
-    side = round((MARK[3] - MARK[1]) / 0.72)
-    cx, cy = (MARK[0] + MARK[2]) / 2, (MARK[1] + MARK[3]) / 2
-    out["linuxhello-tile.svg"] = svg(
-        "Linux Hello", (cx - side / 2, cy - side / 2, side, side), CLIPS + bg + mark_group(layers)
-    )
-    out["linuxhello-mark.svg"] = svg("Linux Hello", tight(MARK), CLIPS + mark_group(layers))
-    out["linuxhello-wordmark-white.svg"] = svg("LinuxHello", tight(WORD), CLIPS + word_group(layers, WHITE))
-    out["linuxhello-wordmark-navy.svg"] = svg("LinuxHello", tight(WORD), CLIPS + word_group(layers, NAVY))
-
-    st = (min(MARK[0], WORD[0]), MARK[1], max(MARK[2], WORD[2]), WORD[3])
-    out["linuxhello-stacked-navy.svg"] = svg(
-        "Linux Hello", tight(st), CLIPS + mark_group(layers) + "\n" + word_group(layers, NAVY)
-    )
-    out["linuxhello-stacked-white.svg"] = svg(
-        "Linux Hello", tight(st), CLIPS + mark_group(layers) + "\n" + word_group(layers, WHITE)
-    )
+    out = {
+        "mark": svg(MARK, mark),
+        "mark-no-egg": svg(MARK_NO_EGG, penguin),
+        "tile": svg(TILE, FIELD, mark),
+        "social-preview": svg(SOCIAL, FIELD, beside(WHITE), size=' width="1280" height="640"'),
+    }
     for name, fill in (("navy", NAVY), ("white", WHITE)):
-        vb, body = horizontal(layers, fill)
-        out[f"linuxhello-horizontal-{name}.svg"] = svg("Linux Hello", vb, body)
-
-    # GitHub social preview, 1280 x 640 (2:1): horizontal lockup on blue,
-    # lockup width 70 % of the card.
-    vb, body = horizontal(layers, WHITE)
-    lw, lh = vb[2], vb[3]
-    cw = lw / 0.70
-    ch = cw / 2
-    out["linuxhello-social-preview.svg"] = svg(
-        "Linux Hello",
-        (vb[0] - (cw - lw) / 2, vb[1] - (ch - lh) / 2, round(cw, 1), round(ch, 1)),
-        bg + body,
-        size=(1280, 640),
-    )
-    return out
+        out[f"wordmark-{name}"] = svg(WORDMARK, word(fill))
+        out[f"stacked-{name}"] = svg(STACKED, mark, word(fill))
+        out[f"horizontal-{name}"] = svg(HORIZONTAL, beside(fill))
+    return {f"eggkeep-{name}.svg": text for name, text in out.items()}
 
 
-PNGS = [
-    # (source svg, output png, width, height)
-    ("linuxhello-logo.svg", "linuxhello-logo-1024.png", 1024, 1024),
-    ("linuxhello-tile.svg", "linuxhello-tile-1024.png", 1024, 1024),
-    ("linuxhello-tile.svg", "linuxhello-tile-512.png", 512, 512),
-    ("linuxhello-tile.svg", "linuxhello-tile-180.png", 180, 180),
-    ("linuxhello-tile.svg", "linuxhello-tile-64.png", 64, 64),
-    ("linuxhello-tile.svg", "linuxhello-tile-32.png", 32, 32),
-    ("linuxhello-mark.svg", "linuxhello-mark-512.png", None, 512),
-    ("linuxhello-horizontal-navy.svg", "linuxhello-horizontal-navy-1200.png", 1200, None),
-    ("linuxhello-horizontal-white.svg", "linuxhello-horizontal-white-1200.png", 1200, None),
-    ("linuxhello-social-preview.svg", "linuxhello-social-preview-1280x640.png", 1280, 640),
-]
+# Width of each PNG export; the height follows from the drawing.
+PNGS = {"logo": 1024, "mark": 1024, "mark-no-egg": 1024, "tile": 1024, "social-preview": 1280,
+        "wordmark-navy": 1200, "wordmark-white": 1200, "stacked-navy": 1024, "stacked-white": 1024,
+        "horizontal-navy": 1600, "horizontal-white": 1600}
+ICONS = {"mark": (16, 32, 48, 64, 128, 256, 512), "tile": (16, 32, 64, 128, 180, 256, 512)}
 
 
 def export_png() -> None:
-    rsvg = shutil.which("rsvg-convert")
-    if not rsvg:
-        sys.exit("error: rsvg-convert not found (sudo apt install librsvg2-bin), or use --no-png")
-    PNG_DIR.mkdir(exist_ok=True)
-    for src, dst, w, h in PNGS:
-        cmd = [rsvg, "--format=png", "-o", str(PNG_DIR / dst)]
-        if w:
-            cmd += ["-w", str(w)]
-        if h:
-            cmd += ["-h", str(h)]
-        if w and h:
-            cmd += ["--keep-aspect-ratio"]
-        subprocess.run(cmd + [str(LOGO_DIR / src)], check=True)
-        print(f"wrote {PNG_DIR.relative_to(ROOT) / dst}")
+    rsvg = shutil.which("rsvg-convert") or sys.exit(
+        "error: rsvg-convert not found (sudo apt install librsvg2-bin), or use --no-png")
+
+    def draw(name: str, target: Path, width: int, square: bool = False) -> None:
+        cmd = [rsvg, "--format=png", "-w", str(width), "-o", str(target)]
+        if square:
+            cmd += ["-h", str(width), "--keep-aspect-ratio", "--page-width", str(width), "--page-height", str(width)]
+        subprocess.run(cmd + [str(SVG_DIR / f"eggkeep-{name}.svg")], check=True)
+        print(f"wrote {target.relative_to(ROOT)}")
+
+    (PNG_DIR / "icons").mkdir(parents=True, exist_ok=True)
+    for name, width in PNGS.items():
+        draw(name, PNG_DIR / f"eggkeep-{name}.png", width)
+    for name, sizes in ICONS.items():
+        for size in sizes:
+            draw(name, PNG_DIR / "icons" / f"eggkeep-{name}-{size}.png", size, square=True)
+    images = [(s, (PNG_DIR / "icons" / f"eggkeep-tile-{s}.png").read_bytes()) for s in (16, 32, 64)]
+    head, data = struct.pack("<HHH", 0, 1, len(images)), b""
+    for size, png in images:
+        head += struct.pack("<BBBBHHII", size, size, 0, 0, 1, 32, len(png), 6 + 16 * len(images) + len(data))
+        data += png
+    (PNG_DIR / "icons" / "favicon.ico").write_bytes(head + data)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--no-png", action="store_true", help="skip PNG export")
-    ap.add_argument("--check", action="store_true", help="fail if committed SVG variants are stale")
+    ap.add_argument("--check", action="store_true", help="fail if a committed SVG variant is stale")
     a = ap.parse_args()
-
-    if not MASTER.is_file():
-        sys.exit(f"error: master logo not found: {MASTER}")
-    variants = build(load_layers(MASTER))
-
+    variants = build()
     if a.check:
-        stale = [n for n, s in variants.items()
-                 if not (LOGO_DIR / n).is_file() or (LOGO_DIR / n).read_text(encoding="utf-8") != s]
-        if stale:
-            sys.exit("stale or missing: " + ", ".join(stale) + " (run scripts/brand-assets.py)")
+        bad = [n for n, s in variants.items()
+               if not (SVG_DIR / n).is_file() or (SVG_DIR / n).read_text(encoding="utf-8") != s]
+        bad += [f"{p.name} (uses clip-path)" for p in sorted(SVG_DIR.glob("*.svg")) if "clip-path" in p.read_text(encoding="utf-8")]
+        if bad:
+            sys.exit("stale, missing or not drawable by Qt: " + ", ".join(bad) + " (run scripts/brand-assets.py)")
         print("brand assets up to date")
         return
-
     for name, text in variants.items():
-        (LOGO_DIR / name).write_text(text, encoding="utf-8")
-        print(f"wrote {(LOGO_DIR / name).relative_to(ROOT)}")
+        (SVG_DIR / name).write_text(text, encoding="utf-8")
+        print(f"wrote logo/svg/{name}")
     if not a.no_png:
         export_png()
 

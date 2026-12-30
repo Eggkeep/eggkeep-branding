@@ -47,7 +47,15 @@
       },
       "glacier_blue": {
         "hex": "#3b82a6",
-        "role": "Links, secondary UI controls, and calm accents"
+        "role": "Secondary controls, icons, large headings, calm highlights"
+      },
+      "deep_glacier": {
+        "hex": "#2f6c8c",
+        "role": "Links and other small text on light surfaces"
+      },
+      "light_glacier": {
+        "hex": "#8fc3da",
+        "role": "Links and other small text on Slate"
       },
       "crisp_snow": {
         "hex": "#f6f9fc",
