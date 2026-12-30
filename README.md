@@ -1,93 +1,57 @@
 ---
 type: note
-subject: Linux Hello brand guide, index and quick reference
+subject: Eggkeep brand, index and quick reference
 artifact: brand-guide
-status: draft
+status: active
 owner: "@atterdag"
 concepts: [branding, visual-identity]
 tags: [branding, index]
-sources: ["logo/linuxhello-logo.svg", "scripts/brand-assets.py"]
-date: 2026-11-03
+sources: ["BRAND_GUIDE.md", "logo/svg/eggkeep-logo.svg", "scripts/brand-assets.py"]
+date: 2026-12-30
 ---
 
-# Linux Hello brand
+# Eggkeep brand
 
 <p align="center">
-  <img src="logo/linuxhello-logo.svg" alt="Linux Hello logo" width="240">
+  <img src="logo/svg/eggkeep-logo.svg" alt="Eggkeep logo: a waving penguin with an egg on its feet" width="240">
 </p>
 
-The brand guide and logo files for [Linux Hello](https://github.com/LinuxHello/linux-hello), a session credential broker for the Linux desktop. Everything needed to make a Linux Hello visual: logo files, colours, type, illustration style and where each is used. Tokens for code are in [tokens/](tokens/).
+This repository holds the logo, the colours and the brand rules of [Eggkeep](https://github.com/Eggkeep/linux-hello), a program that signs you in to a Linux desktop and to websites with a PIN, a finger or your face. The penguin guards its egg as the program guards your keys, in a security chip that they never leave.
 
-| Topic | Note |
+| You want to | Read |
 | :-- | :-- |
-| Logo variants, clear space, minimum sizes, misuse | [logo.md](logo.md) |
-| Palette, contrast, light and dark surfaces | [colour.md](colour.md) |
-| Typefaces, weights, type scale | [typography.md](typography.md) |
-| Drawing new artwork in the house style | [illustration.md](illustration.md) |
-| GitHub, README, social cards, favicons, Plasma UI, diagrams, slides | [applications.md](applications.md) |
-| Design tokens (JSON and CSS) | [tokens/tokens.json](tokens/tokens.json), [tokens/tokens.css](tokens/tokens.css) |
-
-## Quick reference
-
-| Element | Value |
-| :-- | :-- |
-| Name in prose | **Linux Hello** (two words) |
-| Name in the wordmark and identifiers | **LinuxHello** (one word: "Linux" regular, "Hello" bold), e.g. `io.github.LinuxHello.*` |
-| Primary colour | Hello Blue `#248DE0` |
-| Ink | Navy `#263A53`, Shadow `#1F2E45` |
-| Accent | Beak Orange `#F8982A` |
-| Display typeface | Quicksand (SIL OFL 1.1) |
-| Text typeface | Noto Sans (SIL OFL 1.1) |
-| Code typeface | Noto Sans Mono (SIL OFL 1.1) |
-| Default logo | [linuxhello-logo.svg](logo/linuxhello-logo.svg) on blue; [linuxhello-tile.svg](logo/linuxhello-tile.svg) for avatars and icons |
+| Know the rules for the logo, colours, type and notices | [BRAND_GUIDE.md](BRAND_GUIDE.md) |
+| Use the brand on GitHub, a web page, the desktop, a diagram or a slide | [applications.md](applications.md) |
+| Draw something new in the same style | [illustration.md](illustration.md) |
+| Find a logo file | [logo/README.md](logo/README.md) |
+| Use the colours in code | [tokens.css](logo/tokens/tokens.css), [colors.json](logo/tokens/colors.json) |
 
 ## Which logo file
 
 | You need | Use |
 | :-- | :-- |
-| GitHub organisation avatar, app icon, favicon | `linuxhello-tile` ([SVG](logo/linuxhello-tile.svg), [PNG 1024](logo/png/linuxhello-tile-1024.png)) |
-| README header, title slide on brand blue | [linuxhello-logo.svg](logo/linuxhello-logo.svg) |
-| Header or footer on a white or light page | [linuxhello-horizontal-navy.svg](logo/linuxhello-horizontal-navy.svg) |
-| Header on a brand-blue band | [linuxhello-horizontal-white.svg](logo/linuxhello-horizontal-white.svg) |
-| Repository social preview | [PNG 1280×640](logo/png/linuxhello-social-preview-1280x640.png) |
-| Penguin alone on a light background | [linuxhello-mark.svg](logo/linuxhello-mark.svg) |
-| Anywhere on a dark background | the tile; never the transparent mark (see [logo.md](logo.md#backgrounds)) |
+| An avatar, an app icon, a favicon, anything on a dark background | [eggkeep-tile](logo/svg/eggkeep-tile.svg) |
+| The top of a README, a title slide | [eggkeep-logo](logo/svg/eggkeep-logo.svg) |
+| A header on a light page | [eggkeep-horizontal-navy](logo/svg/eggkeep-horizontal-navy.svg) |
+| A header on a blue band | [eggkeep-horizontal-white](logo/svg/eggkeep-horizontal-white.svg) |
+| The penguin alone on a light background | [eggkeep-mark](logo/svg/eggkeep-mark.svg) |
+| A picture for links to a repository | [eggkeep-social-preview.png](logo/png/eggkeep-social-preview.png) |
 
-## Where the files come from
+## Changing the logo
 
-```mermaid
-flowchart LR
-  M["linuxhello-logo.svg<br/>master: traced from the raster logo"] -->|scripts/brand-assets.py| V["SVG variants<br/>tile, mark, wordmark,<br/>stacked, horizontal, social"]
-  V -->|rsvg-convert| P["png/ exports"]
-```
-
-- The master is the only hand-supplied file. It is a colour-layer trace of the original raster logo (seven flat colours, text as outlines). It is the trace in linux-hello's `docs/assets/linuxhello-logo.svg`, with the layers restacked so the orange layers sit on top, which removes an orange fringe around the belly at small sizes.
-- Every other logo file is generated: same paths, cropped, clipped or recoloured. Do not edit generated files; change the script and run it.
+`logo/svg/eggkeep-logo.svg` is the master. A script makes every other drawing from it, so all of them stay the same shapes. No drawing may use a mask (`clip-path`), because Qt, which draws the icons on a KDE desktop, ignores masks.
 
 ```sh
-scripts/brand-assets.py           # regenerate SVG variants and PNG exports (needs rsvg-convert: apt install librsvg2-bin)
-scripts/brand-assets.py --check   # exit 1 if a committed SVG variant is stale
+scripts/brand-assets.py           # makes the SVG variants, the PNG files and the favicon (needs rsvg-convert: apt install librsvg2-bin)
+scripts/brand-assets.py --check   # says whether a drawing is out of date; run it before every pull request
 ```
-
-## Open decisions
-
-- **Licence and use policy for the logo and name.** No decision yet. The project licence, LGPL-3.0-or-later ([ADR-0002](https://github.com/LinuxHello/linux-hello-architecture/blob/main/adr/0002-licence-lgpl-3-or-later.md)), covers these files until an ADR says otherwise. A separate asset licence (for example CC BY-SA 4.0) or a trademark-style use policy is a licence and naming decision, so it needs an ADR in [architecture](https://github.com/LinuxHello/linux-hello-architecture) (invariant 7 of its [AGENTS.md](https://github.com/LinuxHello/linux-hello/blob/main/AGENTS.md#invariants)).
-- **A Breeze-style application icon.** The tile is the stopgap (see [applications.md](applications.md#plasma-and-application-icons)).
-
-## Repository layout
-
-| Path | Content |
-| :-- | :-- |
-| `*.md` | The brand guide, one note per topic |
-| `logo/` | Master logo and generated SVG variants; `logo/png/` holds the PNG exports |
-| `swatches/` | Colour swatches used in [colour.md](colour.md) |
-| `tokens/` | Design tokens: `tokens.json` (DTCG format) and `tokens.css` |
-| `scripts/brand-assets.py` | Generates every logo variant from the master (Python standard library) |
 
 ## Licence
 
-LGPL-3.0-or-later, as for the rest of Linux Hello: see [COPYING.LESSER](COPYING.LESSER) and [COPYING](COPYING). The open decision above may give the logo and name their own licence or use policy.
+LGPL-3.0-or-later, as for the rest of Eggkeep: see [COPYING.LESSER](COPYING.LESSER) and [COPYING](COPYING). Whether the logo and the name get a licence or rules of use of their own is not decided; that needs a decision record in [linux-hello-architecture](https://github.com/Eggkeep/linux-hello-architecture).
+
+Eggkeep is an independent open-source project licensed under LGPL-3.0-or-later and is not affiliated with, endorsed by, or sponsored by Microsoft Corporation. Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Every commit is signed off (`git commit -s`) under the [DCO](https://developercertificate.org/).
+See [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -1,0 +1,102 @@
+{
+  "brand": "Eggkeep",
+  "tagline": "Eggkeep: biometric- and PIN-gated passkeys and secrets for the Linux desktop",
+  "colors": {
+    "logo": {
+      "penguin_slate_navy": {
+        "hex": "#263a53",
+        "role": "Left half of penguin body (vertical split)"
+      },
+      "penguin_deep_navy": {
+        "hex": "#1f2e45",
+        "role": "Right half of penguin body, eyes, and navy wordmark"
+      },
+      "penguin_belly_white": {
+        "hex": "#ffffff",
+        "role": "Left half of penguin belly and white wordmark"
+      },
+      "penguin_belly_mist": {
+        "hex": "#e5e9ed",
+        "role": "Right half of penguin belly"
+      },
+      "penguin_orange": {
+        "hex": "#f8982a",
+        "role": "Beak and feet"
+      },
+      "beak_coral": {
+        "hex": "#e46030",
+        "role": "Inner smiling beak accent"
+      },
+      "sheltered_eggshell": {
+        "hex": "#f2e6d0",
+        "role": "Primary egg fill"
+      },
+      "eggshell_shadow": {
+        "hex": "#e4d4b7",
+        "role": "Flat right-bottom crescent shading on egg"
+      },
+      "penguin_tile_blue": {
+        "hex": "#248de0",
+        "role": "App icon tile, square badge, and social preview background"
+      }
+    },
+    "ui": {
+      "deep_pebble_slate": {
+        "hex": "#1e293b",
+        "role": "Primary dark text and website headings"
+      },
+      "glacier_blue": {
+        "hex": "#3b82a6",
+        "role": "Secondary controls, icons, large headings, calm highlights"
+      },
+      "deep_glacier": {
+        "hex": "#2f6c8c",
+        "role": "Links and other small text on light surfaces"
+      },
+      "light_glacier": {
+        "hex": "#8fc3da",
+        "role": "Links and other small text on Slate"
+      },
+      "crisp_snow": {
+        "hex": "#f6f9fc",
+        "role": "Light page and documentation background"
+      },
+      "sheltered_eggshell": {
+        "hex": "#f2e6d0",
+        "role": "Warm subtle surface highlight"
+      },
+      "warm_beak_amber": {
+        "hex": "#e09f3e",
+        "role": "Callouts and gentle status accents"
+      }
+    }
+  },
+  "typography": {
+    "wordmark": {
+      "style": "Rounded-terminal geometric sans-serif",
+      "treatment": "Two-weight contrast: Regular for 'Egg' joined directly to Bold for 'keep'"
+    },
+    "heading": {
+      "font_family": "Plus Jakarta Sans",
+      "weights": [
+        600,
+        700
+      ]
+    },
+    "body": {
+      "font_family": "Inter",
+      "weights": [
+        400,
+        500,
+        600
+      ]
+    },
+    "code": {
+      "font_family": "JetBrains Mono",
+      "weights": [
+        400,
+        500
+      ]
+    }
+  }
+}

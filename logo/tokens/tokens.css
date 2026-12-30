@@ -1,0 +1,27 @@
+/* Eggkeep Design Tokens */
+:root {
+  /* Logo palette */
+  --ek-penguin-navy-light: #263a53;
+  --ek-penguin-navy-dark: #1f2e45;
+  --ek-penguin-belly-light: #ffffff;
+  --ek-penguin-belly-shadow: #e5e9ed;
+  --ek-penguin-orange: #f8982a;
+  --ek-beak-coral: #e46030;
+  --ek-egg-light: #f2e6d0;
+  --ek-egg-shadow: #e4d4b7;
+  --ek-tile-blue: #248de0;
+
+  /* Web & UI palette (Antarctic ice shelf) */
+  --ek-slate: #1e293b;
+  --ek-glacier: #3b82a6;
+  --ek-glacier-deep: #2f6c8c;
+  --ek-glacier-light: #8fc3da;
+  --ek-snow: #f6f9fc;
+  --ek-eggshell: #f2e6d0;
+  --ek-amber: #e09f3e;
+
+  /* Typography */
+  --ek-font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --ek-font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --ek-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
