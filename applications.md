@@ -40,7 +40,8 @@ Eggkeep's own UI (prompts, greeter and lock-screen integration, enrolment, setti
 
 - **Colours and fonts** come from the active Plasma colour scheme and system font (Kirigami theme properties in QML). Do not hard-code brand colours or brand typefaces in the UI. Users choose their scheme for reasons such as high contrast or colour blindness, and an authentication prompt that ignores the system theme looks like a foreign window, which is the wrong signal on a prompt that asks for a PIN.
 - **Status colours** (error, warning, success) come from the colour scheme, never from the brand palette.
-- **The brand appears** in the About page, the first page of enrolment, and the application icon.
+- **The brand appears** in the About page, the first page of enrolment, the application icon, and the upper left corner of Eggkeep's own login screen.
+- **The login screen** has colours of its own, because nobody has signed in yet whose scheme could be followed. It shows `eggkeep-tile.svg`, the one variant that may stand on any wallpaper, with the name and the line "Your secret never leaves the nest." beside it.
 - **Application icon:** until a Breeze-style icon is drawn, use [eggkeep-tile.svg](logo/svg/eggkeep-tile.svg), installed to `hicolor/scalable/apps/` and named `eggkeep`. The transparent mark is not used as an icon because its navy body disappears on dark panels.
 
 ## Diagrams
@@ -77,4 +78,5 @@ Structurizr styles for the same purpose: elements `background #E5E9ED`, `color #
 - **Eggkeep** in prose, one word with one capital. `eggkeep` only in identifiers, such as the names of programs and packages.
 - Not "EK", "EggKeep" or "Egg Keep".
 - "Your keys never leave the nest" is said only of passkeys kept in the TPM, the computer's security chip. A passkey that somebody chose to make copyable is kept in KeePassXC instead.
+- "Your secret never leaves the nest" is said of the key that the PIN opens, which the TPM makes and never gives away. It is the line on the login screen, and may be used where Eggkeep is spoken of as a whole. Both end with a full stop, not with an exclamation mark.
 - Describe what it does, plainly; no unfalsifiable superlatives ("bulletproof", "fully secure").
