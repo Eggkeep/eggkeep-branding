@@ -16,7 +16,7 @@ date: 2026-12-30
   <img src="logo/svg/eggkeep-logo.svg" alt="Eggkeep logo: a waving penguin with an egg on its feet" width="240">
 </p>
 
-This repository holds the logo, the colours and the brand rules of [Eggkeep](https://github.com/Eggkeep/linux-hello), a program that signs you in to a Linux desktop and to websites with a PIN, a finger or your face. The penguin guards its egg as the program guards your keys, in a security chip that they never leave.
+This repository holds the logo, the colours and the brand rules of [Eggkeep](https://github.com/Eggkeep/eggkeep), a program that signs you in to a Linux desktop and to websites with a PIN, a finger or your face. The penguin guards its egg as the program guards your keys, in a security chip that they never leave.
 
 | You want to | Read |
 | :-- | :-- |
@@ -48,7 +48,7 @@ scripts/brand-assets.py --check   # says whether a drawing is out of date; run i
 
 ## Licence
 
-LGPL-3.0-or-later, as for the rest of Eggkeep: see [COPYING.LESSER](COPYING.LESSER) and [COPYING](COPYING). Whether the logo and the name get a licence or rules of use of their own is not decided; that needs a decision record in [linux-hello-architecture](https://github.com/Eggkeep/linux-hello-architecture).
+LGPL-3.0-or-later, as for the rest of Eggkeep: see [COPYING.LESSER](COPYING.LESSER) and [COPYING](COPYING). Whether the logo and the name get a licence or rules of use of their own is not decided; that needs a decision record in [eggkeep-architecture](https://github.com/Eggkeep/eggkeep-architecture).
 
 Eggkeep is an independent open-source project licensed under LGPL-3.0-or-later and is not affiliated with, endorsed by, or sponsored by Microsoft Corporation. Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.
 
